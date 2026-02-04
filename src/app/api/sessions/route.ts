@@ -3,7 +3,7 @@
 // ============================================================
 
 import { NextResponse } from 'next/server';
-import type { AnalysisSession, VerdictResult } from '@/types';
+import type { VerdictResult } from '@/types';
 
 // Mock 历史数据
 const mockSessions: Array<{
