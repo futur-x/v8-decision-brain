@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2026-02-01T00:00:00Z",
+    "currency": "USD"
+  },
+  "account": {
+    "total_capital": 100000.00,
+    "cash_available": 100000.00,
+    "invested_amount": 0.00,
+    "unrealized_pnl": 0.00,
+    "realized_pnl_ytd": 0.00
+  },
+  "positions": [],
+  "watchlist": [],
+  "trade_history": [],
+  "notes": "初始化投资组合。请根据实际情况更新账户信息和持仓记录。"
+}

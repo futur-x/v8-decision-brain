@@ -1,0 +1,118 @@
+# ============================================================
+# AI 模型配置文件
+# ============================================================
+# 支持 OpenAI 兼容的任何模型服务
+# 包括: OpenAI, Claude, Gemini, OpenRouter, Together AI, Groq, 自建服务等
+# ============================================================
+
+# 默认使用的模型
+default_model: "custom"
+
+# 模型配置列表
+models:
+  # ============================================================
+  # 自定义 OpenAI 兼容模型 (当前使用)
+  # LiteLLM 代理 -> OpenRouter -> Google Gemini
+  # ============================================================
+  custom:
+    enabled: true
+    provider: "openai_compatible"
+    # LiteLLM 代理地址
+    base_url: "https://litellm.futurx.cc"
+    # API 密钥 - 通过环境变量 CUSTOM_API_KEY 设置
+    api_key: ""
+    # 模型名称
+    model: "openrouter-google-gemini3"
+    # 可选参数
+    temperature: 0.7
+    max_tokens: 4096
+
+  # ============================================================
+  # OpenRouter (多模型聚合)
+  # https://openrouter.ai/
+  # ============================================================
+  openrouter:
+    enabled: false
+    provider: "openai_compatible"
+    base_url: "https://openrouter.ai/api/v1"
+    api_key: ""  # 或设置环境变量 OPENROUTER_API_KEY
+    model: "anthropic/claude-3.5-sonnet"
+    temperature: 0.7
+    max_tokens: 4096
+    # OpenRouter 需要的额外 headers
+    extra_headers:
+      HTTP-Referer: "https://v8-decision-brain.vercel.app"
+      X-Title: "V8 Decision Brain"
+
+  # ============================================================
+  # Together AI
+  # https://www.together.ai/
+  # ============================================================
+  together:
+    enabled: false
+    provider: "openai_compatible"
+    base_url: "https://api.together.xyz/v1"
+    api_key: ""  # 或设置环境变量 TOGETHER_API_KEY
+    model: "meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo"
+    temperature: 0.7
+    max_tokens: 4096
+
+  # ============================================================
+  # Groq (超快推理)
+  # https://groq.com/
+  # ============================================================
+  groq:
+    enabled: false
+    provider: "openai_compatible"
+    base_url: "https://api.groq.com/openai/v1"
+    api_key: ""  # 或设置环境变量 GROQ_API_KEY
+    model: "llama-3.3-70b-versatile"
+    temperature: 0.7
+    max_tokens: 4096
+
+  # ============================================================
+  # DeepSeek
+  # https://www.deepseek.com/
+  # ============================================================
+  deepseek:
+    enabled: false
+    provider: "openai_compatible"
+    base_url: "https://api.deepseek.com/v1"
+    api_key: ""  # 或设置环境变量 DEEPSEEK_API_KEY
+    model: "deepseek-chat"
+    temperature: 0.7
+    max_tokens: 4096
+
+  # ============================================================
+  # 本地模型 (Ollama, LM Studio, vLLM 等)
+  # ============================================================
+  local:
+    enabled: false
+    provider: "openai_compatible"
+    base_url: "http://localhost:11434/v1"  # Ollama 默认端口
+    api_key: "ollama"  # Ollama 不需要真实 key，但需要一个占位符
+    model: "llama3.1:70b"
+    temperature: 0.7
+    max_tokens: 4096
+
+  # ============================================================
+  # Anthropic Claude (原生 SDK)
+  # ============================================================
+  claude:
+    enabled: false
+    provider: "anthropic"
+    api_key: ""  # 或设置环境变量 ANTHROPIC_API_KEY
+    model: "claude-sonnet-4-20250514"
+    temperature: 0.7
+    max_tokens: 4096
+
+  # ============================================================
+  # Google Gemini (原生 SDK)
+  # ============================================================
+  gemini:
+    enabled: false
+    provider: "google"
+    api_key: ""  # 或设置环境变量 GOOGLE_AI_API_KEY
+    model: "gemini-2.0-flash"
+    temperature: 0.7
+    max_tokens: 4096

@@ -1,0 +1,268 @@
+# ============================================================
+# 📘 AI 投资大脑 V8.0 - 策略配置文件
+# ============================================================
+# 本文件包含所有策略参数，可随时修改，立即生效
+# 修改本文件无需改动任何代码
+# ============================================================
+
+version: "8.0"
+last_updated: "2026-02-01"
+
+# ============================================================
+# Layer 0: 宪法与基石 (SYS-000, SYS-001)
+# ============================================================
+layer_0_constitution:
+  # SYS-000: 冲突仲裁协议
+  sys_000_meta_protocol:
+    # 一票否决阈值 - 低于此分数无视所有买入信号
+    veto_score_threshold: 6.0
+    # 最小后悔原则 - 两难时选择本金损失最小路径
+    min_regret_priority: true
+  
+  # SYS-001: 全局数据锚点
+  sys_001_global_anchor:
+    # 数据交叉验证偏差阈值
+    cross_verify_deviation_threshold: 0.05  # 5%
+    # 数据滞后警告阈值（分钟）
+    data_lag_warning_minutes: 15
+
+# ============================================================
+# Layer 1: 战略分析层 (MA-AP-001, SOP-003, SOP-004)
+# ============================================================
+layer_1_analyst:
+  # MA-AP-001: 宏观气候
+  ma_ap_001_macro_climate:
+    # VIX 恐慌阈值 - 超过此值自动收紧估值标准
+    vix_panic_threshold: 30
+    # 大盘状态判断用均线
+    spx_ma_periods: [20, 50, 200]
+  
+  # SOP-004: 机构级深度投研
+  sop_004_deep_dive:
+    # 估值收紧系数（VIX > 30 时应用）
+    valuation_tightening_factor: 0.8
+    # 护城河检查项
+    moat_checklist:
+      - "network_effects"
+      - "scale_economies"
+      - "brand_power"
+      - "patents"
+      - "switching_costs"
+  
+  # SOP-003: 极限红队挑战
+  sop_003_red_team:
+    # 强制输出的"绝对不买"理由数量
+    min_fatal_reasons: 3
+    # 红队攻击维度
+    attack_vectors:
+      - "logic_falsification"    # 逻辑证伪
+      - "black_swan"             # 黑天鹅风险
+      - "financial_trap"         # 财务陷阱
+
+# ============================================================
+# Layer 2: 裁决层 (SOP-005)
+# ============================================================
+layer_2_verdict:
+  # SOP-005: 最终裁决协议
+  sop_005_verdict:
+    # 熔断条件 - 触发任一条件 Score = 0
+    kill_switch_conditions:
+      - "fraud_suspicion"        # 财务造假嫌疑
+      - "liquidity_crisis"       # 流动性枯竭
+      - "force_majeure_sanction" # 不可抗力制裁
+    
+    # 评分维度权重 (总分 10)
+    scoring_dimensions:
+      logic_completeness: 3      # 逻辑完备性
+      data_solidity: 2           # 数据扎实度
+      odds_asymmetry: 3          # 赔率不对称性 (盈亏比 > 3:1)
+      timing_alignment: 2        # 时机契合度
+    
+    # 盈亏比最低要求
+    min_risk_reward_ratio: 3.0   # 3:1
+    
+    # 行动映射阈值
+    action_thresholds:
+      reject: 6.0                # < 6.0 拒绝
+      watch: 7.5                 # 6.0-7.4 观望
+      approve: 7.5               # >= 7.5 批准
+    
+    # 观望仓位上限
+    watch_max_position_percent: 2.0  # 观望时最多 2% 仓位
+
+# ============================================================
+# Layer 3: 战术执行层 (ET-AP, CHB-AP 系列)
+# ============================================================
+layer_3_tactician:
+  # ET-AP-002: 动量技术买点
+  et_ap_002_trend_following:
+    # RSI 配置
+    rsi:
+      period: 14
+      oversold: 30
+      overbought: 70
+      # 强趋势买入区间
+      strong_trend_entry: [50, 55]
+      # 常态买入区间
+      normal_entry: [40, 55]
+    
+    # 移动平均线配置
+    moving_averages:
+      ma5: 5                     # 强趋势支撑
+      ma10: 10                   # 止盈清仓线
+      ma20: 20                   # 生命线
+      ma60: 60                   # 长期支撑
+    
+    # 买入点位规则
+    entry_rules:
+      strong_trend: "MA5"        # 强趋势回踩 MA5
+      normal: "MA20"             # 常态回踩 MA20
+      weak: "MA60"               # 弱势观察 MA60
+  
+  # ET-AP-005: 萨拉米止盈法
+  et_ap_005_salami_slicing:
+    # 第一次卖出触发条件
+    first_sell:
+      daily_gain_percent: 15     # 单日涨幅 > 15%
+      rsi_threshold: 85          # RSI > 85
+      sell_ratio: 0.333          # 卖出 1/3
+    
+    # 第二次卖出触发条件
+    second_sell:
+      trigger: "previous_high"   # 触及前高阻力位
+      sell_ratio: 0.333          # 卖出 1/3
+    
+    # 清仓条件
+    full_exit:
+      trigger: "MA10_breakdown"  # 跌破 MA10
+      sell_ratio: 1.0            # 全部卖出
+  
+  # CHB-AP-001: 股币解耦
+  chb_ap_001_decoupling:
+    # BTC 暴跌定义
+    btc_crash_threshold: -10     # BTC 跌幅 > 10%
+    # 受影响标的
+    affected_tickers:
+      high_leverage: ["MSTR", "COIN"]
+      ai_miners: ["IREN", "CLSK", "RIOT"]
+  
+  # CHB-AP-002: 外生冲击
+  chb_ap_002_systemic_risk:
+    # 系统清仓触发条件
+    systemic_clear_triggers:
+      - vix_above: 30
+      - regulatory_shock: true
+
+# ============================================================
+# Layer 4: 资金与风控层 (RM-AP-001, CP-001, MP-001)
+# ============================================================
+layer_4_trader:
+  # RM-AP-001: 动态仓位管理
+  rm_ap_001_position_sizing:
+    # K 值公式参数: K = (score - base_score) / divisor
+    k_formula:
+      base_score: 5
+      divisor: 5
+    
+    # 基础仓位单元（用户自定义）
+    base_position_unit: 5000     # 默认 $5000
+    
+    # K 值映射表（参考）
+    k_mapping:
+      score_10: 1.0
+      score_8: 0.6
+      score_7_5: 0.5
+      score_6: 0.2
+  
+  # CP-001: 本金安全铁律
+  cp_001_capital_preservation:
+    # 单笔最大亏损占总本金比例
+    max_loss_per_trade: 0.02     # 2%
+    
+    # 硬止损比例
+    hard_stop_loss: 0.07         # 7%
+    
+    # 流动性风控
+    liquidity_rules:
+      # 禁止市价单的时段
+      no_market_order_sessions: ["pre_market", "after_hours"]
+      # 最大允许价差
+      max_spread_percent: 1.0
+    
+    # 单只股票最大仓位
+    max_single_stock: 0.15       # 15%
+    
+    # 单一行业最大敞口
+    max_sector_exposure: 0.30    # 30%
+  
+  # MP-001: 交易心理控制
+  mp_001_anti_fomo:
+    # FOMO 冷却时间（分钟）
+    cooldown_minutes: 15
+    
+    # 视角切换规则
+    perspective_switch:
+      on_panic_sell: "check_technical_levels"  # 检查技术位
+      on_fomo_buy: "execute_sop_003"           # 执行红队挑战
+
+# ============================================================
+# 宏观事件配置
+# ============================================================
+macro_events:
+  # 高影响力事件列表
+  high_impact_events:
+    - "FOMC"
+    - "CPI"
+    - "Non-Farm Payroll"
+    - "GDP"
+    - "PCE"
+    - "Fed Chair Speech"
+    - "PPI"
+    - "Retail Sales"
+  
+  # 事件前禁止交易的小时数
+  blackout_hours_before: 24
+  
+  # 事件后观察的小时数
+  observation_hours_after: 4
+
+# ============================================================
+# API 配置
+# ============================================================
+api:
+  data_sources:
+    - "yfinance"
+    - "alpha_vantage"
+    - "polygon"
+  timeout: 10
+  max_retries: 3
+
+# ============================================================
+# 输出格式配置
+# ============================================================
+output:
+  language: "zh-CN"
+  price_decimals: 2
+  percentage_decimals: 2
+  show_module_codes: true        # 显示模块编号 (SOP-005, ET-AP-002 等)
+  show_detailed_technicals: true
+  show_risk_warnings: true
+
+# ============================================================
+# API Keys 配置
+# ============================================================
+api_keys:
+  # Financial Modeling Prep - 用于历史估值、财务数据、同行对比
+  # 免费额度: 250 次/天
+  # 注册地址: https://site.financialmodelingprep.com/
+  fmp: "IJHvkxQaoAuLffvRCdPpYiENGZi11cuw"
+  
+  # Brave Search - 用于 AI 搜索补充（机构持仓、内部人交易、G端新闻等）
+  # 免费额度: 2000 次/月
+  # 注册地址: https://brave.com/search/api/
+  brave: "BSA5O_ivkz6isM90FLSJzH2rjhq1zDA"
+  
+  # Finnhub - 用于股票新闻、实时行情 (可选)
+  # 免费额度: 60 次/分钟
+  # 注册地址: https://finnhub.io/
+  finnhub: "cvuh6i9r01qvhqv9suhgcvuh6i9r01qvhqv9sui0"
