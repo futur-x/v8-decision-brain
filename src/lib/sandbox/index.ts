@@ -6,6 +6,7 @@
 import { exec } from 'child_process';
 import { promisify } from 'util';
 import * as path from 'path';
+import * as fs from 'fs';
 import type { ToolCallResult } from '@/types';
 
 const execAsync = promisify(exec);
@@ -27,7 +28,6 @@ export class Sandbox {
     
     // 优先使用虚拟环境中的 Python
     const venvPython = path.join(config.skillPath, '.venv', 'bin', 'python');
-    const fs = require('fs');
     if (fs.existsSync(venvPython)) {
       this.pythonPath = venvPython;
       console.log(`[Sandbox] Using venv Python: ${venvPython}`);

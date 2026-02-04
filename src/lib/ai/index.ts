@@ -29,7 +29,7 @@ export class AIEngine {
   private gemini: GoogleGenerativeAI | null = null;
   private activeModel: { name: string; config: ModelConfig } | null = null;
 
-  constructor(config: AIEngineConfig = {}) {
+  constructor(_config: AIEngineConfig = {}) {
     this.activeModel = getActiveModel();
     
     if (!this.activeModel) {
